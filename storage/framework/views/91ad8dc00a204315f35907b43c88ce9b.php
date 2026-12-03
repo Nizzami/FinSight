@@ -1,0 +1,10 @@
+<table class="w-full text-sm">
+    <tr><td colspan="3" class="pb-2 pt-1 text-xs font-bold uppercase tracking-wider text-emerald-600">Pendapatan</td></tr>
+    <?php $__currentLoopData = $pl['income']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $r): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><tr><td class="py-1.5 pl-4"><?php echo e($r['name']); ?></td><td class="muted py-1.5 text-right text-xs"><?php echo e($r['percent']); ?>%</td><td class="py-1.5 text-right"><?php echo e(rupiah($r['total'])); ?></td></tr><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+    <tr class="border-t border-theme font-bold"><td class="py-2">Total Pendapatan</td><td></td><td class="amount-in py-2 text-right"><?php echo e(rupiah($pl['total_income'])); ?></td></tr>
+    <tr><td colspan="3" class="pb-2 pt-5 text-xs font-bold uppercase tracking-wider text-rose-600">Beban</td></tr>
+    <?php $__currentLoopData = $pl['expense']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $r): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><tr><td class="py-1.5 pl-4"><?php echo e($r['name']); ?></td><td class="muted py-1.5 text-right text-xs"><?php echo e($r['percent']); ?>%</td><td class="py-1.5 text-right">(<?php echo e(rupiah($r['total'])); ?>)</td></tr><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+    <tr class="border-t border-theme font-bold"><td class="py-2">Total Beban</td><td></td><td class="amount-out py-2 text-right">(<?php echo e(rupiah($pl['total_expense'])); ?>)</td></tr>
+    <tr class="border-t-2 border-theme text-base font-extrabold"><td class="py-3">Laba (Rugi) Bersih</td><td class="muted text-right text-xs">margin <?php echo e($pl['margin']); ?>%</td><td class="py-3 text-right <?php echo e($pl['net'] >= 0 ? 'amount-in' : 'amount-out'); ?>"><?php echo e(rupiah($pl['net'])); ?></td></tr>
+</table>
+<?php /**PATH C:\laragon\www\finance-dashboard\resources\views/reports/_pl.blade.php ENDPATH**/ ?>
